@@ -122,7 +122,7 @@
               >
                 <li>
                   <a
-                    href="index.html"
+                    href="{{ route('users.index') }}"
                     class="menu-dropdown-item group"
                     :class="page === 'user' ? 'menu-dropdown-item-active' : 'menu-dropdown-item-inactive'"
                   >

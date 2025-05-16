@@ -21,6 +21,6 @@ Route::middleware(['auth'])->group(function () {
     })->name('dashboard');
 
     // User Management
-    Route::get('/users', [UserController::class, 'index'])->name('user.index');
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::resource('users', UserController::class);
 });
