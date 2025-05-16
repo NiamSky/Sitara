@@ -60,4 +60,40 @@ class User extends Authenticatable
     {
         return $this->roles->contains('name', $roleName);
     }
+
+    /**
+     * Check if user has any of the given roles
+     */
+    public function hasAnyRole(array $roles): bool
+    {
+        return $this->roles()->whereIn('name', $roles)->exists();
+    }
+
+    /**
+     * Check if user has all of the given roles
+     */
+    public function hasAllRoles(array $roles): bool
+    {
+        return $this->roles()->whereIn('name', $roles)->count() === count($roles);
+    }
+
+    /**
+     * Assign roles to user
+     */
+    public function assignRole(string|array $roles): void
+    {
+        $roles = is_string($roles) ? [$roles] : $roles;
+        $roleIds = Role::whereIn('name', $roles)->pluck('id');
+        $this->roles()->syncWithoutDetaching($roleIds);
+    }
+
+    /**
+     * Remove roles from user
+     */
+    public function removeRole(string|array $roles): void
+    {
+        $roles = is_string($roles) ? [$roles] : $roles;
+        $roleIds = Role::whereIn('name', $roles)->pluck('id');
+        $this->roles()->detach($roleIds);
+    }
 }
