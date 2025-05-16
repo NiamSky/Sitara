@@ -23,7 +23,7 @@
 
         <!-- ===== Main Content Start ===== -->
 
-       @yield('content')
+       @yield('main-content')
        
         <!-- ===== Main Content End ===== -->
       </div>
