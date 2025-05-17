@@ -14,16 +14,35 @@
                     <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">
                         Users
                     </h3>
-                    <a href="{{ route('users.create') }}"
-                        class="flex items-center justify-center gap-2 rounded-full border border-primary bg-primary px-4 py-2.5 text-center text-sm font-medium text-white shadow-sm transition-all hover:border-primary-400 hover:bg-primary-400 focus:ring focus:ring-primary-400/30 disabled:cursor-not-allowed disabled:border-primary-300 disabled:bg-primary-300">
-                        <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M10 4.1665V15.8332" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                stroke-linejoin="round" />
-                            <path d="M4.16699 10H15.8337" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                stroke-linejoin="round" />
-                        </svg>
-                        Add New User
-                    </a>
+                    <div class="flex items-center gap-3">
+                        <!-- Search Form -->
+                        <form action="{{ route('users.index') }}" method="GET" class="relative">
+                            <input
+                                type="search"
+                                name="search"
+                                placeholder="Search users..."
+                                value="{{ $search ?? '' }}"
+                                class="w-full md:w-64 px-4 py-2 pr-10 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent dark:bg-gray-800 dark:border-gray-700 dark:text-white"
+                            >
+                            <button type="submit" class="absolute right-3 top-1/2 transform -translate-y-1/2">
+                                <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                            </button>
+                        </form>
+                        
+                        <!-- Add User Button -->
+                        <a href="{{ route('users.create') }}"
+                            class="flex items-center justify-center gap-2 rounded-full border border-primary bg-primary px-4 py-2.5 text-center text-sm font-medium text-white shadow-sm transition-all hover:border-primary-400 hover:bg-primary-400 focus:ring focus:ring-primary-400/30 disabled:cursor-not-allowed disabled:border-primary-300 disabled:bg-primary-300">
+                            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 4.1665V15.8332" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M4.16699 10H15.8337" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            Add New User
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Users Table -->
@@ -48,7 +67,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($users as $user)
+                            @forelse ($users as $user)
                                 <tr
                                     class="border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50/50 dark:hover:bg-white/5">
                                     <td
@@ -98,15 +117,32 @@
                                         </div>
                                     </td>
                                 </tr>
-                            @endforeach
+                            @empty
+                                <tr>
+                                    <td colspan="4" class="px-3 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
+                                        No users found
+                                        @if($search)
+                                            matching "{{ $search }}"
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
 
                 <!-- Pagination -->
-                <div class="mt-4">
+                <div class="mt-6">
                     {{ $users->links() }}
                 </div>
+                
+                <!-- Search results info -->
+                @if($search)
+                    <div class="mt-3 text-sm text-gray-500 dark:text-gray-400">
+                        Showing results for "{{ $search }}" - 
+                        <a href="{{ route('users.index') }}" class="text-primary hover:underline">Clear search</a>
+                    </div>
+                @endif
             </div>
         </div>
     </main>

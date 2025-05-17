@@ -21,12 +21,10 @@ Route::middleware(['auth', 'role:admin,editor,user'])->group(function () {
 });
 
 // Middleware (Hanya admin)
-Route::middleware(['auth', 'role:admin,editor,user'])->prefix('admin')->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard.page.user.index');
-    })->name('dashboard');
+Route::middleware(['auth', 'role:admin,editor'])->prefix('admin')->group(function () {
 
     // User Management
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::resource('users', UserController::class);
+    
 });

@@ -10,10 +10,36 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $users = User::with('roles')->paginate(10);
-        return view('dashboard.page.user.index', compact('users'));
+        // Ambil parameter pencarian dari request
+        $search = $request->input('search');
+        
+        // Query dasar dengan relasi roles
+        $query = User::with('roles');
+        
+        // Jika ada parameter pencarian, filter data
+        if ($search) {
+            $query->where(function($q) use ($search) {
+                $q->where('name', 'LIKE', "%{$search}%")
+                  ->orWhere('email', 'LIKE', "%{$search}%");
+                  
+                // Opsi: Juga mencari berdasarkan role
+                // $q->orWhereHas('roles', function($query) use ($search) {
+                //     $query->where('name', 'LIKE', "%{$search}%");
+                // });
+            });
+        }
+        
+        // Pagination (10 item per halaman)
+        $users = $query->paginate(10);
+        
+        // Jika ada pencarian, tambahkan parameter search ke pagination links
+        if ($search) {
+            $users->appends(['search' => $search]);
+        }
+        
+        return view('dashboard.page.user.index', compact('users', 'search'));
     }
 
     public function create()
