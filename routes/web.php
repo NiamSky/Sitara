@@ -3,6 +3,7 @@
 use App\Http\Controllers\User\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Dashboard\LandCertificateController;
 
 Route::get('/', function () {
     return view('home');
@@ -24,7 +25,8 @@ Route::middleware(['auth', 'role:admin,editor,user'])->group(function () {
 Route::middleware(['auth', 'role:admin,editor'])->prefix('admin')->group(function () {
 
     // User Management
-    Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::resource('users', UserController::class);
-    
+
+    Route::resource('landcertificates', LandCertificateController::class);
+    Route::get('/landcertificates/{landCertificate}/download', [LandCertificateController::class, 'downloadPdf'])->name('landcertificates.download');
 });
