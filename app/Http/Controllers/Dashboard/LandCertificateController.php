@@ -146,15 +146,13 @@ class LandCertificateController extends Controller
         return back()->with('error', 'File not found.');
     }
 
-    public function search(Request $request)
+    public function search($nik = null)
     {
-        $nik = $request->input('nik');
-
         if ($nik) {
             $certificate = LandCertificate::where('nik', $nik)->first();
 
             if (!$certificate) {
-                return view('index', ['nik' => $nik]);
+                return view('index', ['nik' => $nik, 'not_found' => true]);
             }
 
             return view('index', compact('certificate'));

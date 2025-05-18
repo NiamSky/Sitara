@@ -32,4 +32,5 @@ Route::middleware(['auth', 'role:admin,editor'])->prefix('admin')->group(functio
 });
 
 // Search Route
-Route::get('/search', [LandCertificateController::class, 'search'])->name('landcertificates.search');
+Route::get('/search/{nik?}', [LandCertificateController::class, 'search'])
+    ->name('landcertificates.search');
