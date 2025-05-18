@@ -154,12 +154,12 @@ class LandCertificateController extends Controller
             $certificate = LandCertificate::where('nik', $nik)->first();
 
             if (!$certificate) {
-                return view('landing', ['nik' => $nik]);
+                return view('index', ['nik' => $nik]);
             }
 
-            return view('landing', compact('certificate'));
+            return view('index', compact('certificate'));
         }
 
-        return view('landing');
+        return view('index');
     }
 }

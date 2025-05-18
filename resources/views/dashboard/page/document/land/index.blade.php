@@ -93,7 +93,7 @@
                                     </td>
                                     <td class="px-3 py-4 text-sm font-medium text-right whitespace-nowrap">
                                         <div class="flex items-center justify-end space-x-2">
-                                            <a href="{{ route('landcertificates.edit', $certificate->id) }}"
+                                            <a href="{{ route('landcertificates.edit', ['landcertificate' => $certificate->id]) }}"
                                                 class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700">
                                                 <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" viewBox="0 0 24 24"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -103,7 +103,7 @@
                                                         stroke-linejoin="round" />
                                                 </svg>
                                             </a>
-                                            <form method="POST" action="{{ route('landcertificates.destroy', $certificate->id) }}"
+                                            <form method="POST" action="{{ route('landcertificates.destroy', ['landcertificate' => $certificate->id]) }}"
                                                 class="inline">
                                                 @csrf
                                                 @method('DELETE')

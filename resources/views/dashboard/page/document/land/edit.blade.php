@@ -14,11 +14,11 @@
                     Edit Surat Tanah: {{ $landCertificate->name }}
                 </h3>
 
-                <form action="{{ route('landcertificates.update', $landCertificate->id) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+                <form action="{{ route('landcertificates.update', ['landcertificate' => $landCertificate->id]) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
                     @csrf
                     @method('PUT')
 
-                    <!-- NIK and Nama Fields -->
+                    <!-- NIK and Name Fields -->
                     <div class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-6">
                         <div class="sm:col-span-3">
                             <label for="nik" class="block text-sm font-medium leading-6 text-gray-800 dark:text-white/90">
@@ -35,31 +35,31 @@
                         </div>
 
                         <div class="sm:col-span-3">
-                            <label for="nama" class="block text-sm font-medium leading-6 text-gray-800 dark:text-white/90">
+                            <label for="name" class="block text-sm font-medium leading-6 text-gray-800 dark:text-white/90">
                                 Nama
                             </label>
                             <div class="mt-2">
-                                <input type="text" name="nama" id="nama" value="{{ old('name', $landCertificate->name) }}" required
+                                <input type="text" name="name" id="name" value="{{ old('name', $landCertificate->name) }}" required
                                     class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder-gray-500 dark:focus:border-primary"
                                     placeholder="Enter Nama">
-                                @error('nama')
+                                @error('name')
                                     <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                                 @enderror
                             </div>
                         </div>
                     </div>
 
-                    <!-- Kelas Field -->
+                    <!-- Class Field -->
                     <div class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-6">
                         <div class="sm:col-span-3">
-                            <label for="kelas" class="block text-sm font-medium leading-6 text-gray-800 dark:text-white/90">
+                            <label for="class" class="block text-sm font-medium leading-6 text-gray-800 dark:text-white/90">
                                 Kelas
                             </label>
                             <div class="mt-2">
-                                <input type="text" name="kelas" id="kelas" value="{{ old('kelas', $landCertificate->class) }}" required
+                                <input type="text" name="class" id="class" value="{{ old('class', $landCertificate->class) }}" required
                                     class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder-gray-500 dark:focus:border-primary"
                                     placeholder="Enter Kelas">
-                                @error('kelas')
+                                @error('class')
                                     <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                                 @enderror
                             </div>

@@ -43,9 +43,7 @@
                                 <input type="text" id="search" name="nik" placeholder="Contoh: 3578121234567890" 
                                     value="{{ request('nik') }}"
                                     class="dark:bg-gray-800 h-14 w-full rounded-lg border border-gray-300 bg-transparent px-4 pr-14 py-2.5 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-none focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:text-white/90 dark:placeholder:text-gray-500 dark:focus:border-brand-800" 
-                                    required
-                                    pattern="[0-9]{16}" 
-                                    title="NIK harus 16 digit angka"/>
+                                    required/>
                                 <button type="submit" class="absolute z-30 text-gray-500 -translate-y-1/2 right-4 top-1/2 dark:text-gray-400 hover:text-brand-500">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
