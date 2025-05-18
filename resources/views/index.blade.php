@@ -17,10 +17,10 @@
                 <!-- Header Section -->
                 <div class="w-full max-w-3xl pt-16 mx-auto text-center px-4">
                     <h1 class="mb-4 text-3xl font-bold text-gray-800 dark:text-white/90 sm:text-4xl lg:text-5xl">
-                        Bank Data Sertifikat Tanah
+                        Bank Data Surat Tanah
                     </h1>
                     <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                        Cari informasi sertifikat tanah berdasarkan NIK
+                        Cari informasi surat tanah.
                     </p>
 
                     <!-- Logo -->
@@ -36,11 +36,10 @@
                     <form onsubmit="event.preventDefault(); redirectToSearch();" class="space-y-5">
                         <div class="relative">
                             <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
-                                Masukkan NIK <span class="text-red-500">*</span>
+                                Masukkan Nama <span class="text-red-500">*</span>
                             </label>
                             <div class="relative">
-                                <input type="text" id="search-nik" placeholder="Contoh: 3578121234567890"
-                                    value="{{ isset($nik) ? $nik : '' }}"
+                                <input type="text" id="search-name" placeholder="Contoh: John Doe" autocomplete="off"
                                     class="dark:bg-gray-800 h-14 w-full rounded-lg border border-gray-300 bg-transparent px-4 pr-16 py-2.5 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-none focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:text-white/90 dark:placeholder:text-gray-500 dark:focus:border-brand-800"
                                     required />
                                 <button type="button" onclick="quickSearch()"
@@ -51,9 +50,14 @@
                                             d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                     </svg>
                                 </button>
+
+                                <!-- Autocomplete Results Container -->
+                                <div id="autocomplete-results"
+                                    class="absolute z-50 w-full mt-1 bg-white dark:bg-gray-800 rounded-md shadow-lg border border-gray-300 dark:border-gray-700 hidden">
+                                </div>
                             </div>
                             @if (isset($not_found) && $not_found)
-                                <p class="mt-2 text-sm text-red-500">Data sertifikat dengan NIK {{ $nik }} tidak
+                                <p class="mt-2 text-sm text-red-500">Data sertifikat dengan nama tersebut tidak
                                     ditemukan.</p>
                             @endif
                             @if (session('error'))
@@ -76,16 +80,77 @@
                     </form>
 
                     <script>
-                        function redirectToSearch() {
-                            const nikValue = document.getElementById('search-nik').value.trim();
+                        // Variabel untuk menyimpan ID person yang dipilih
+                        let selectedPersonId = null;
 
-                            if (nikValue) {
-                                if (nikValue.length < 1) {
-                                    alert('NIK tidak boleh kosong.');
+                        // Fungsi untuk menangani autocomplete
+                        document.addEventListener('DOMContentLoaded', function() {
+                            const searchInput = document.getElementById('search-name');
+                            const autocompleteResults = document.getElementById('autocomplete-results');
+
+                            // Tambahkan event listener untuk input
+                            searchInput.addEventListener('input', function() {
+                                const query = this.value.trim();
+
+                                if (query.length < 2) {
+                                    autocompleteResults.classList.add('hidden');
                                     return;
                                 }
 
-                                window.location.href = '{{ url('search') }}/' + encodeURIComponent(nikValue);
+                                // Kirim permintaan AJAX untuk autocomplete
+                                fetch(`{{ route('landcertificates.autocomplete') }}?term=${encodeURIComponent(query)}`)
+                                    .then(response => response.json())
+                                    .then(data => {
+                                        autocompleteResults.innerHTML = '';
+
+                                        if (data.length > 0) {
+                                            data.forEach(person => {
+                                                const item = document.createElement('div');
+                                                item.classList.add('p-3', 'cursor-pointer', 'hover:bg-gray-100',
+                                                    'dark:hover:bg-gray-700');
+                                                item.textContent = person.name;
+                                                item.dataset.id = person.id;
+
+                                                item.addEventListener('click', function() {
+                                                    searchInput.value = person.name;
+                                                    selectedPersonId = person.id;
+                                                    autocompleteResults.classList.add('hidden');
+                                                });
+
+                                                autocompleteResults.appendChild(item);
+                                            });
+
+                                            autocompleteResults.classList.remove('hidden');
+                                        } else {
+                                            autocompleteResults.classList.add('hidden');
+                                        }
+                                    })
+                                    .catch(error => {
+                                        console.error('Error:', error);
+                                        autocompleteResults.classList.add('hidden');
+                                    });
+                            });
+
+                            // Sembunyikan hasil autocomplete saat klik di luar
+                            document.addEventListener('click', function(event) {
+                                if (!searchInput.contains(event.target) && !autocompleteResults.contains(event.target)) {
+                                    autocompleteResults.classList.add('hidden');
+                                }
+                            });
+                        });
+
+                        function redirectToSearch() {
+                            const nameValue = document.getElementById('search-name').value.trim();
+
+                            if (nameValue) {
+                                if (nameValue.length < 1) {
+                                    alert('Nama tidak boleh kosong.');
+                                    return;
+                                }
+
+                                const searchParam = selectedPersonId ? `personId=${selectedPersonId}` :
+                                    `name=${encodeURIComponent(nameValue)}`;
+                                window.location.href = `{{ url('search') }}?${searchParam}`;
                             }
                         }
 
@@ -125,7 +190,6 @@
                                 </div>
 
                                 @if ($certificate->pdf_path)
-                                    )
                                     <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
                                         <a href="{{ route('landcertificates.download', $certificate->id) }}"
                                             class="flex items-center justify-center px-4 py-2.5 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
@@ -273,7 +337,7 @@
                         <div>
                             <h3 class="text-lg font-semibold mb-4 dark:text-white">Sosial Media</h3>
                             <div class="flex space-x-4">
-                                <a href="#"
+                                <a href="https://www.instagram.com/desa.bungurasih?igsh=ZWxyMTI0c2kzZjE4"
                                     class="text-gray-600 hover:text-brand-500 dark:text-gray-300 dark:hover:text-brand-400 transition">
                                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -304,11 +368,11 @@
                         <div>
                             <h3 class="text-lg font-semibold mb-4 dark:text-white">Lokasi Kami</h3>
                             <div class="space-y-4">
-                                <!-- Embed Google Maps -->
+                                <!-- Google Maps -->
                                 <div
                                     class="rounded-lg overflow-hidden shadow-md border border-gray-200 dark:border-gray-700">
                                     <iframe
-                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.123456789012!2d112.12345678901234!3d-7.123456789012345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMDcnMjQuNSJTIDExMsKwMDcnMjQuNSJF!5e0!3m2!1sen!2sid!4v1234567890123!5m2!1sen!2sid"
+                                        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3957.0367443623863!2d112.724911583479!3d-7.34977072341544!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7e4aba757de71%3A0xca00f719c081821e!2sBungurasih%20Village%20Office!5e0!3m2!1sen!2sid!4v1747585911752!5m2!1sen!2sid"
                                         width="100%" height="200" style="border:0;" allowfullscreen=""
                                         loading="lazy" referrerpolicy="no-referrer-when-downgrade"
                                         class="dark:brightness-90 dark:contrast-110">
@@ -316,8 +380,8 @@
                                 </div>
 
                                 <!-- Alamat Text -->
-                                <div class="text-sm text-gray-600 dark:text-gray-300 space-y-2">
-                                    <p class="flex items-start">
+                                <div class="text-sm text-gray-600 dark:text-gray-300">
+                                    <div class="flex items-start">
                                         <svg class="w-4 h-4 mt-0.5 mr-2 text-brand-500 flex-shrink-0" fill="none"
                                             stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -326,8 +390,9 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                                         </svg>
-                                        Jl Pahlawan. 123, Kelurahan Bungurasih, Kec. Waru, Kab. Sidoarjo, Jawa Timur
-
+                                        <span>Jl. Bungurasih Tengah No.7, Bungurasih, Kec. Waru, Kabupaten Sidoarjo, Jawa
+                                            Timur 61256</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>

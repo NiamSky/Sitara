@@ -9,15 +9,15 @@ class LandCertificate extends Model
 {
     use HasFactory;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
     protected $fillable = [
-        'nik',
-        'name',
+        'no_tanah',
+        'person_id',
         'class',
-        'pdf_path',
+        'pdf_path'
     ];
+
+    public function person()
+    {
+        return $this->belongsTo(Person::class);
+    }
 }

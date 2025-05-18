@@ -17,17 +17,17 @@
                 <form action="{{ route('landcertificates.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
                     @csrf
 
-                    <!-- NIK and Nama Fields -->
+                    <!-- No Tanah dan Nama Fields -->
                     <div class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-6">
                         <div class="sm:col-span-3">
-                            <label for="nik" class="block text-sm font-medium leading-6 text-gray-800 dark:text-white/90">
-                                NIK
+                            <label for="no_tanah" class="block text-sm font-medium leading-6 text-gray-800 dark:text-white/90">
+                                No. Tanah
                             </label>
                             <div class="mt-2">
-                                <input type="text" name="nik" id="nik" value="{{ old('nik') }}" required
+                                <input type="text" name="no_tanah" id="no_tanah" value="{{ old('no_tanah') }}" required
                                     class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder-gray-500 dark:focus:border-primary"
-                                    placeholder="Enter NIK">
-                                @error('nik')
+                                    placeholder="Masukkan Nomor Tanah">
+                                @error('no_tanah')
                                     <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                                 @enderror
                             </div>
@@ -35,12 +35,15 @@
 
                         <div class="sm:col-span-3">
                             <label for="name" class="block text-sm font-medium leading-6 text-gray-800 dark:text-white/90">
-                                Nama
+                                Nama Pemilik
                             </label>
-                            <div class="mt-2">
-                                <input type="text" name="name" id="name" value="{{ old('name') }}" required
+                            <div class="mt-2 relative">
+                                <input type="text" name="name" id="name" value="{{ old('name') }}" required autocomplete="off"
                                     class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder-gray-500 dark:focus:border-primary"
-                                    placeholder="Enter Nama">
+                                    placeholder="Masukkan Nama Pemilik">
+                                <input type="hidden" name="person_id" id="person_id" value="{{ old('person_id') }}">
+                                <div id="autocomplete-dropdown" class="absolute z-50 w-full mt-1 rounded-lg border border-gray-300 bg-white shadow-lg hidden overflow-y-auto max-h-48 dark:bg-gray-900 dark:border-gray-800">
+                                </div>
                                 @error('name')
                                     <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                                 @enderror
@@ -57,7 +60,7 @@
                             <div class="mt-2">
                                 <input type="text" name="class" id="class" value="{{ old('class') }}" required
                                     class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder-gray-500 dark:focus:border-primary"
-                                    placeholder="Enter class">
+                                    placeholder="Masukkan Kelas">
                                 @error('class')
                                     <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                                 @enderror
@@ -100,3 +103,157 @@
         </div>
     </main>
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const nameInput = document.getElementById('name');
+    const personIdInput = document.getElementById('person_id');
+    const dropdownMenu = document.getElementById('autocomplete-dropdown');
+    let debounceTimer;
+    let currentFocus = -1;
+    
+    // Function to fetch data from API based on input
+    function fetchAutocompleteData(query) {
+        // Clear previous suggestions
+        dropdownMenu.innerHTML = '';
+        
+        // Don't search if query is too short
+        if (!query || query.length < 2) {
+            dropdownMenu.classList.add('hidden');
+            return;
+        }
+        
+        // Fetch data from API
+        fetch(`{{ route('landcertificates.autocomplete') }}?term=${encodeURIComponent(query)}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                // Clear previous suggestions
+                dropdownMenu.innerHTML = '';
+                
+                if (data && data.length > 0) {
+                    // Show dropdown
+                    dropdownMenu.classList.remove('hidden');
+                    
+                    // Add each suggestion to dropdown
+                    data.forEach(person => {
+                        const item = document.createElement('div');
+                        item.textContent = person.name;
+                        item.dataset.id = person.id;
+                        item.className = 'px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer';
+                        
+                        // Add click event to set input value and person ID
+                        item.addEventListener('click', function() {
+                            nameInput.value = person.name;
+                            personIdInput.value = person.id;
+                            dropdownMenu.classList.add('hidden');
+                        });
+                        
+                        // Add to dropdown
+                        dropdownMenu.appendChild(item);
+                    });
+                } else {
+                    // Hide dropdown if no results
+                    dropdownMenu.classList.add('hidden');
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching autocomplete data:', error);
+                dropdownMenu.classList.add('hidden');
+            });
+    }
+    
+    // Input event to trigger autocomplete
+    nameInput.addEventListener('input', function() {
+        const query = this.value;
+        
+        // Reset person_id when manually typing
+        personIdInput.value = '';
+        
+        // Clear previous timer
+        clearTimeout(debounceTimer);
+        
+        // Set new timer to avoid too many requests
+        debounceTimer = setTimeout(() => {
+            fetchAutocompleteData(query);
+        }, 300);
+    });
+    
+    // Click outside to hide dropdown
+    document.addEventListener('click', function(e) {
+        if (e.target !== nameInput) {
+            dropdownMenu.classList.add('hidden');
+        }
+    });
+    
+    // Focus input to show dropdown again if there's text
+    nameInput.addEventListener('focus', function() {
+        if (this.value.length >= 2) {
+            fetchAutocompleteData(this.value);
+        }
+    });
+    
+    // Keyboard navigation
+    nameInput.addEventListener('keydown', function(e) {
+        const items = dropdownMenu.querySelectorAll('div');
+        
+        if (!items.length) return;
+        
+        switch(e.key) {
+            case "ArrowDown":
+                currentFocus++;
+                addActive(items);
+                e.preventDefault();
+                break;
+                
+            case "ArrowUp":
+                currentFocus--;
+                addActive(items);
+                e.preventDefault();
+                break;
+                
+            case "Enter":
+                if (currentFocus > -1) {
+                    if (items[currentFocus]) {
+                        e.preventDefault();
+                        items[currentFocus].click();
+                    }
+                }
+                break;
+                
+            case "Escape":
+                dropdownMenu.classList.add('hidden');
+                currentFocus = -1;
+                break;
+        }
+    });
+    
+    // Highlight active item
+    function addActive(items) {
+        if (!items) return false;
+        
+        // Clear all active items
+        removeActive(items);
+        
+        // Adjust focus if needed
+        if (currentFocus >= items.length) currentFocus = 0;
+        if (currentFocus < 0) currentFocus = (items.length - 1);
+        
+        // Add active class
+        items[currentFocus].classList.add('bg-gray-100', 'dark:bg-gray-800');
+    }
+    
+    // Remove all active highlights
+    function removeActive(items) {
+        for (let i = 0; i < items.length; i++) {
+            items[i].classList.remove('bg-gray-100', 'dark:bg-gray-800');
+        }
+    }
+});
+</script>
+@endpush

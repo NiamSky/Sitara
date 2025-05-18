@@ -17,28 +17,26 @@
                     <div class="flex items-center gap-3">
                         <!-- Search Form -->
                         <form action="{{ route('landcertificates.index') }}" method="GET" class="relative">
-                            <input
-                                type="search"
-                                name="search"
-                                placeholder="Search land certificates..."
+                            <input type="search" name="search" placeholder="Search land certificates..."
                                 value="{{ $search ?? '' }}"
-                                class="w-full md:w-64 px-4 py-2 pr-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent dark:bg-gray-800 dark:border-gray-700 dark:text-white"
-                            >
+                                class="w-full md:w-64 px-4 py-2 pr-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent dark:bg-gray-800 dark:border-gray-700 dark:text-white">
                             <button type="submit" class="absolute right-3 top-1/2 transform -translate-y-1/2">
-                                <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                                 </svg>
                             </button>
                         </form>
-                        
+
                         <!-- Add Land Certificate Button -->
                         <a href="{{ route('landcertificates.create') }}"
                             class="flex items-center justify-center gap-2 rounded-full border border-primary bg-primary px-4 py-2.5 text-center text-sm font-medium text-white shadow-sm transition-all hover:border-primary-400 hover:bg-primary-400 focus:ring focus:ring-primary-400/30 disabled:cursor-not-allowed disabled:border-primary-300 disabled:bg-primary-300">
                             <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M10 4.1665V15.8332" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                                     stroke-linejoin="round" />
-                                <path d="M4.16699 10H15.8337" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round" />
+                                <path d="M4.16699 10H15.8337" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
                             Add New Certificate
                         </a>
@@ -52,10 +50,10 @@
                             <tr class="bg-gray-50 dark:bg-white/5">
                                 <th
                                     class="px-3 py-4 text-xs font-medium text-gray-500 uppercase dark:text-gray-400 rounded-tl-lg">
-                                    NIK
+                                    No. Tanah
                                 </th>
                                 <th class="px-3 py-4 text-xs font-medium text-gray-500 uppercase dark:text-gray-400">
-                                    Nama
+                                    Nama Pemilik
                                 </th>
                                 <th class="px-3 py-4 text-xs font-medium text-gray-500 uppercase dark:text-gray-400">
                                     Kelas
@@ -75,18 +73,22 @@
                                     class="border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50/50 dark:hover:bg-white/5">
                                     <td
                                         class="px-3 py-4 text-sm font-medium text-gray-800 dark:text-white/90 whitespace-nowrap">
-                                        {{ $certificate->nik }}
+                                        {{ $certificate->no_tanah }}
                                     </td>
                                     <td class="px-3 py-4 text-sm text-gray-600 dark:text-gray-400 whitespace-nowrap">
-                                        {{ $certificate->name }}
+                                        {{ $certificate->person->name }}
                                     </td>
                                     <td class="px-3 py-4 text-sm text-gray-600 dark:text-gray-400 whitespace-nowrap">
                                         {{ $certificate->class }}
                                     </td>
                                     <td class="px-3 py-4 text-sm text-gray-600 dark:text-gray-400">
-                                        <a href="{{ route('landcertificates.download', $certificate->id) }}" class="text-primary hover:text-primary-600 dark:hover:text-primary-400">
-                                            <svg class="w-5 h-5 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m-9 3V7a3 3 0 013-3h7.5a3 3 0 013 3v9a3 3 0 01-3 3h-7.5a3 3 0 01-3-3z"></path>
+                                        <a href="{{ route('landcertificates.download', $certificate->id) }}"
+                                            class="text-primary hover:text-primary-600 dark:hover:text-primary-400">
+                                            <svg class="w-5 h-5 inline-block mr-1" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 10v6m0 0l-3-3m3 3l3-3m-9 3V7a3 3 0 013-3h7.5a3 3 0 013 3v9a3 3 0 01-3 3h-7.5a3 3 0 01-3-3z">
+                                                </path>
                                             </svg>
                                             Download PDF
                                         </a>
@@ -103,7 +105,8 @@
                                                         stroke-linejoin="round" />
                                                 </svg>
                                             </a>
-                                            <form method="POST" action="{{ route('landcertificates.destroy', ['landcertificate' => $certificate->id]) }}"
+                                            <form method="POST"
+                                                action="{{ route('landcertificates.destroy', ['landcertificate' => $certificate->id]) }}"
                                                 class="inline">
                                                 @csrf
                                                 @method('DELETE')
@@ -125,9 +128,10 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="px-3 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
+                                    <td colspan="5"
+                                        class="px-3 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
                                         No land certificates found
-                                        @if($search)
+                                        @if ($search)
                                             matching "{{ $search }}"
                                         @endif
                                     </td>
@@ -141,12 +145,13 @@
                 <div class="mt-6">
                     {{ $landCertificates->links() }}
                 </div>
-                
+
                 <!-- Search results info -->
-                @if($search)
+                @if ($search)
                     <div class="mt-3 text-sm text-gray-500 dark:text-gray-400">
-                        Showing results for "{{ $search }}" - 
-                        <a href="{{ route('landcertificates.index') }}" class="text-primary hover:underline">Clear search</a>
+                        Showing results for "{{ $search }}" -
+                        <a href="{{ route('landcertificates.index') }}" class="text-primary hover:underline">Clear
+                            search</a>
                     </div>
                 @endif
             </div>

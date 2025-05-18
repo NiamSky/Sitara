@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Dashboard\LandCertificateController;
 use App\Http\Controllers\Dashboard\OverviewController;
+use App\Http\Controllers\PersonController;
 
 Route::get('/', function () {
     return view('index');
@@ -32,5 +33,5 @@ Route::middleware(['auth', 'role:admin,editor'])->prefix('admin')->group(functio
 });
 
 // Search Route
-Route::get('/search/{nik?}', [LandCertificateController::class, 'search'])
-    ->name('landcertificates.search');
+Route::get('/autocomplete/persons', [LandCertificateController::class, 'autocomplete'])
+    ->name('landcertificates.autocomplete');

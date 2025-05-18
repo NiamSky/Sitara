@@ -7,6 +7,7 @@ use App\Models\LandCertificate;
 use App\Models\User;
 use App\Models\Role;
 use Illuminate\Support\Facades\DB;
+use App\Models\Person;
 
 class OverviewController extends Controller
 {
@@ -35,17 +36,17 @@ class OverviewController extends Controller
             ->pluck('users_count', 'name')
             ->toArray();
 
-        // Get recent certificates
-        $recentCertificates = LandCertificate::orderBy('created_at', 'desc')
-            ->take(5)
+        // Get recent certificates - DIUBAH dari take(5) menjadi take(2)
+        $recentCertificates = LandCertificate::with('person')
+            ->orderBy('created_at', 'desc')
+            ->take(2) // Batasi menjadi hanya 2 sertifikat terbaru
             ->get();
 
-        // Get certificate counts by NIK with name
-        $nikCounts = LandCertificate::select('nik', 'name', DB::raw('count(*) as count'))
-            ->groupBy('nik', 'name')
-            ->orderBy('count', 'desc')
+        // Get certificate counts by person name
+        $personCounts = Person::withCount('landCertificates')
+            ->orderBy('land_certificates_count', 'desc')
             ->take(10)
-            ->get();
+            ->get(['id', 'name', 'land_certificates_count']);
 
         return view('dashboard.page.home', compact(
             'certificateCount',
@@ -53,7 +54,7 @@ class OverviewController extends Controller
             'classCounts',
             'roleCounts',
             'recentCertificates',
-            'nikCounts'
+            'personCounts'
         ));
     }
 }

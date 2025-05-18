@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Models\LandCertificate;
+use App\Models\Person;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Log;
 
 class LandCertificateController extends Controller
 {
@@ -16,11 +19,14 @@ class LandCertificateController extends Controller
     {
         $search = $request->input('search');
 
-        $landCertificates = LandCertificate::when($search, function ($query, $search) {
-            $query->where('nik', 'like', "%{$search}%")
-                ->orWhere('name', 'like', "%{$search}%")
-                ->orWhere('class', 'like', "%{$search}%");
-        })
+        $landCertificates = LandCertificate::with('person')
+            ->when($search, function ($query, $search) {
+                $query->where('no_tanah', 'like', "%{$search}%")
+                    ->orWhere('class', 'like', "%{$search}%")
+                    ->orWhereHas('person', function ($q) use ($search) {
+                        $q->where('name', 'like', "%{$search}%");
+                    });
+            })
             ->paginate(10)
             ->withQueryString();
 
@@ -41,19 +47,29 @@ class LandCertificateController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nik' => 'required|string|unique:land_certificates,nik',
+            'no_tanah' => 'required|string|unique:land_certificates,no_tanah',
             'name' => 'required|string|max:255',
+            'person_id' => 'nullable|exists:persons,id',
             'class' => 'required|string|max:100',
             'pdf_file' => 'required|file|mimes:pdf|max:10240',
         ]);
 
         // Handle file upload
         if ($request->hasFile('pdf_file')) {
+            // Get or create person
+            if (!empty($request->input('person_id'))) {
+                // Use existing person if ID provided
+                $person = Person::findOrFail($request->input('person_id'));
+            } else {
+                // Create new person if only name provided
+                $person = Person::firstOrCreate(['name' => $validated['name']]);
+            }
+
             $path = $request->file('pdf_file')->store('land_certificates', 'public');
 
             LandCertificate::create([
-                'nik' => $validated['nik'],
-                'name' => $validated['name'],
+                'no_tanah' => $validated['no_tanah'],
+                'person_id' => $person->id,
                 'class' => $validated['class'],
                 'pdf_path' => $path,
             ]);
@@ -70,6 +86,7 @@ class LandCertificateController extends Controller
      */
     public function show(LandCertificate $landCertificate)
     {
+        $landCertificate->load('person');
         return view('dashboard.page.document.land.show', compact('landCertificate'));
     }
 
@@ -78,6 +95,7 @@ class LandCertificateController extends Controller
      */
     public function edit(LandCertificate $landCertificate)
     {
+        $landCertificate->load('person');
         return view('dashboard.page.document.land.edit', compact('landCertificate'));
     }
 
@@ -87,15 +105,25 @@ class LandCertificateController extends Controller
     public function update(Request $request, LandCertificate $landCertificate)
     {
         $validated = $request->validate([
-            'nik' => 'required|string|unique:land_certificates,nik,' . $landCertificate->id,
+            'no_tanah' => 'required|string|unique:land_certificates,no_tanah,' . $landCertificate->id,
             'name' => 'required|string|max:255',
+            'person_id' => 'nullable|exists:persons,id',
             'class' => 'required|string|max:100',
             'pdf_file' => 'nullable|file|mimes:pdf|max:10240',
         ]);
 
+        // Get or create person
+        if (!empty($request->input('person_id'))) {
+            // Use existing person if ID provided
+            $person = Person::findOrFail($request->input('person_id'));
+        } else {
+            // Create new person if only name provided
+            $person = Person::firstOrCreate(['name' => $validated['name']]);
+        }
+
         $data = [
-            'nik' => $validated['nik'],
-            'name' => $validated['name'],
+            'no_tanah' => $validated['no_tanah'],
+            'person_id' => $person->id,
             'class' => $validated['class'],
         ];
 
@@ -140,24 +168,65 @@ class LandCertificateController extends Controller
     {
         if (Storage::disk('public')->exists($landCertificate->pdf_path)) {
             $filePath = Storage::disk('public')->path($landCertificate->pdf_path);
-            return response()->download($filePath, $landCertificate->name . '_sertifikat_tanah.pdf');
+            $fileName = $landCertificate->person->name . '_' . $landCertificate->no_tanah . '_sertifikat_tanah.pdf';
+            return response()->download($filePath, $fileName);
         }
 
         return back()->with('error', 'File not found.');
     }
 
-    public function search($nik = null)
+    /**
+     * Search for a land certificate.
+     */
+    public function search(Request $request)
     {
-        if ($nik) {
-            $certificate = LandCertificate::where('nik', $nik)->first();
+        $personId = $request->input('personId');
+        $name = $request->input('name');
 
-            if (!$certificate) {
-                return view('index', ['nik' => $nik, 'not_found' => true]);
-            }
-
-            return view('index', compact('certificate'));
+        if ($personId) {
+            // Cari berdasarkan ID person
+            $certificate = LandCertificate::with('person')
+                ->whereHas('person', function ($query) use ($personId) {
+                    $query->where('id', $personId);
+                })
+                ->first();
+        } elseif ($name) {
+            // Cari berdasarkan nama person
+            $certificate = LandCertificate::with('person')
+                ->whereHas('person', function ($query) use ($name) {
+                    $query->where('name', 'like', "%{$name}%");
+                })
+                ->first();
+        } else {
+            // Tidak ada parameter pencarian
+            return view('index');
         }
 
-        return view('index');
+        if (!$certificate) {
+            return view('index', ['name' => $name ?? '', 'not_found' => true]);
+        }
+
+        return view('index', compact('certificate'));
+    }
+
+    /**
+     * API endpoint for name autocomplete
+     */
+    public function autocomplete(Request $request)
+    {
+        $term = $request->input('term');
+
+        // Debug di log
+        Log::info('Autocomplete called with term: ' . $term);
+
+        $persons = Person::where('name', 'like', "%{$term}%")
+            ->orderBy('name')
+            ->limit(10)
+            ->get(['id', 'name']);
+
+        // Log hasil pencarian
+        Log::info('Found ' . $persons->count() . ' persons');
+
+        return response()->json($persons);
     }
 }

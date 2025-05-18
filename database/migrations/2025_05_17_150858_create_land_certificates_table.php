@@ -6,24 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('land_certificates', function (Blueprint $table) {
             $table->id();
-            $table->string('nik')->unique();
-            $table->string('name');
-            $table->string('class');
-            $table->string('pdf_path');
+            $table->string('no_tanah')->unique(); 
+            $table->foreignId('person_id')->constrained('persons')->onDelete('cascade');
+            $table->string('class'); 
+            $table->string('pdf_path'); 
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('land_certificates');

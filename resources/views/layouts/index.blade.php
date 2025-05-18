@@ -5,17 +5,47 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Laravel</title>
+    <!-- Primary Meta Tags -->
+    <title>@yield('title', 'SITARA - Sistem Informasi Tanah dan Arsip')</title>
+    <meta name="title" content="@yield('meta_title', 'SITARA - Sistem Informasi Tanah dan Arsip')">
+    <meta name="description" content="@yield('meta_description', 'Sistem informasi pengelolaan data tanah dan arsip untuk pencarian dan dokumentasi yang efisien')">
+    <meta name="keywords" content="@yield('meta_keywords', 'sistem informasi, tanah, arsip, dokumentasi, pengelolaan data')">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:title" content="@yield('og_title', 'SITARA - Sistem Informasi Tanah dan Arsip')">
+    <meta property="og:description" content="@yield('og_description', 'Sistem informasi pengelolaan data tanah dan arsip untuk pencarian dan dokumentasi yang efisien')">
+    <meta property="og:image" content="@yield('og_image', asset('images/sitara-logo.png'))">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="{{ url()->current() }}">
+    <meta property="twitter:title" content="@yield('twitter_title', 'SITARA - Sistem Informasi Tanah dan Arsip')">
+    <meta property="twitter:description" content="@yield('twitter_description', 'Sistem informasi pengelolaan data tanah dan arsip untuk pencarian dan dokumentasi yang efisien')">
+    <meta property="twitter:image" content="@yield('twitter_image', asset('images/sitara-logo.png'))">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ url()->current() }}">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
 
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+    <!-- jQuery UI for autocomplete -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 
     <!-- Styles / Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-
 </head>
 
 <body x-data="{ page: 'comingSoon', 'loaded': true, 'darkMode': false, 'stickyMenu': false, 'sidebarToggle': false, 'scrollTop': false }" x-init="darkMode = JSON.parse(localStorage.getItem('darkMode'));
