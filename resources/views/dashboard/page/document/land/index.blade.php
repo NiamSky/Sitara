@@ -4,7 +4,7 @@
     <main>
         <div class="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6">
             <!-- Breadcrumb Start -->
-            <div x-data="{ pageName: `Land Certificates Management` }">
+            <div x-data="{ pageName: `Surat Tanah` }">
                 @include('layouts.partials.breadcrumb')
             </div>
             <!-- Breadcrumb End -->
@@ -12,7 +12,7 @@
             <div class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03] lg:p-6">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                     <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">
-                        Land Certificates
+                        Surat Tanah
                     </h3>
                     <div class="flex items-center gap-3">
                         <!-- Search Form -->
@@ -22,7 +22,7 @@
                                 name="search"
                                 placeholder="Search land certificates..."
                                 value="{{ $search ?? '' }}"
-                                class="w-full md:w-64 px-4 py-2 pr-10 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent dark:bg-gray-800 dark:border-gray-700 dark:text-white"
+                                class="w-full md:w-64 px-4 py-2 pr-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent dark:bg-gray-800 dark:border-gray-700 dark:text-white"
                             >
                             <button type="submit" class="absolute right-3 top-1/2 transform -translate-y-1/2">
                                 <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

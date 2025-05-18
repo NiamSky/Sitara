@@ -4,7 +4,7 @@
     <main>
         <div class="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6">
             <!-- Breadcrumb Start -->
-            <div x-data="{ pageName: `Land Certificate Details` }">
+            <div x-data="{ pageName: `Detail Surat Tanah` }">
                 @include('layouts.partials.breadcrumb')
             </div>
             <!-- Breadcrumb End -->
@@ -12,15 +12,15 @@
             <div class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03] lg:p-6">
                 <div class="mb-6 flex justify-between">
                     <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">
-                        Land Certificate Details
+                        Detail Surat Tanah
                     </h3>
                     <div class="flex space-x-2">
                         <a href="{{ route('landcertificates.edit', $landCertificate->id) }}"
-                            class="rounded-lg border border-primary bg-white px-4 py-2 text-sm font-medium text-primary hover:bg-primary-50 focus:outline-none focus:ring-4 focus:ring-primary-300 dark:border-primary dark:bg-gray-800 dark:hover:bg-gray-700">
+                            class="rounded-full border border-primary bg-white px-4 py-2 text-sm font-medium text-primary shadow-sm hover:bg-primary-50 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:border-primary dark:bg-gray-800 dark:hover:bg-gray-700">
                             Edit
                         </a>
                         <a href="{{ route('landcertificates.index') }}"
-                            class="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-gray-200 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600 dark:focus:ring-gray-600">
+                            class="rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700">
                             Back
                         </a>
                     </div>
@@ -30,17 +30,17 @@
                     <div class="space-y-4">
                         <div>
                             <h4 class="text-sm font-medium text-gray-500 dark:text-gray-400">NIK</h4>
-                            <p class="text-base font-medium text-gray-900 dark:text-white">{{ $landCertificate->nik }}</p>
+                            <p class="text-base font-medium text-gray-800 dark:text-white/90">{{ $landCertificate->nik }}</p>
                         </div>
                         
                         <div>
                             <h4 class="text-sm font-medium text-gray-500 dark:text-gray-400">Nama</h4>
-                            <p class="text-base font-medium text-gray-900 dark:text-white">{{ $landCertificate->nama }}</p>
+                            <p class="text-base font-medium text-gray-800 dark:text-white/90">{{ $landCertificate->name }}</p>
                         </div>
                         
                         <div>
                             <h4 class="text-sm font-medium text-gray-500 dark:text-gray-400">Kelas</h4>
-                            <p class="text-base font-medium text-gray-900 dark:text-white">{{ $landCertificate->kelas }}</p>
+                            <p class="text-base font-medium text-gray-800 dark:text-white/90">{{ $landCertificate->class }}</p>
                         </div>
                         
                         <div>
@@ -58,14 +58,14 @@
                     <div class="space-y-4">
                         <div>
                             <h4 class="text-sm font-medium text-gray-500 dark:text-gray-400">Created At</h4>
-                            <p class="text-base font-medium text-gray-900 dark:text-white">
+                            <p class="text-base font-medium text-gray-800 dark:text-white/90">
                                 {{ $landCertificate->created_at->format('F d, Y H:i') }}
                             </p>
                         </div>
                         
                         <div>
                             <h4 class="text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated</h4>
-                            <p class="text-base font-medium text-gray-900 dark:text-white">
+                            <p class="text-base font-medium text-gray-800 dark:text-white/90">
                                 {{ $landCertificate->updated_at->format('F d, Y H:i') }}
                             </p>
                         </div>

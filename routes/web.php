@@ -4,10 +4,11 @@ use App\Http\Controllers\User\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Dashboard\LandCertificateController;
+use App\Http\Controllers\Dashboard\OverviewController;
 
 Route::get('/', function () {
-    return view('home');
-});
+    return view('index');
+})->name('home');
 
 // Authentication 
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
@@ -16,17 +17,19 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Middleware (semua role)
 Route::middleware(['auth', 'role:admin,editor,user'])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard.page.user.index');
-    })->name('dashboard');
+    Route::get('/dashboard', [OverviewController::class, 'index'])->name('dashboard');
 });
 
 // Middleware (Hanya admin)
 Route::middleware(['auth', 'role:admin,editor'])->prefix('admin')->group(function () {
-
     // User Management
     Route::resource('users', UserController::class);
 
+    // Land Certificates Management
     Route::resource('landcertificates', LandCertificateController::class);
-    Route::get('/landcertificates/{landCertificate}/download', [LandCertificateController::class, 'downloadPdf'])->name('landcertificates.download');
+    Route::get('/landcertificates/{landCertificate}/download', [LandCertificateController::class, 'downloadPdf'])
+        ->name('landcertificates.download');
 });
+
+// Search Route
+Route::get('/search', [LandCertificateController::class, 'search'])->name('landcertificates.search');

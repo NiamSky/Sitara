@@ -37,7 +37,7 @@
                 <ul class="flex flex-col gap-4 mb-6">
 
                     <li>
-                        <a href="profile.html" @click="selected = (selected === 'Overview' ? '':'Profile')"
+                        <a href="{{ asset('dashboard') }}" @click="selected = (selected === 'Overview' ? '':'Profile')"
                             class="menu-item group"
                             :class="(selected === 'Overview') && (page === 'overview') ? 'menu-item-active' :
                             'menu-item-inactive'">
@@ -143,18 +143,18 @@
                             :class="(selected === 'Documents') ? 'block' : 'hidden'">
                             <ul :class="sidebarToggle ? 'lg:hidden' : 'flex'"
                                 class="flex flex-col gap-1 mt-2 menu-dropdown pl-9">
-                                <li>
+                                {{-- <li>
                                     <a href="index.html" class="menu-dropdown-item group"
                                         :class="page === 'birth_certificate' ? 'menu-dropdown-item-active' :
                                             'menu-dropdown-item-inactive'">
                                         Akte Kelahiran
                                     </a>
-                                </li>
+                                </li> --}}
                                 <li>
-                                    <a href="index.html" class="menu-dropdown-item group"
+                                    <a href="{{ route('landcertificates.index') }}" class="menu-dropdown-item group"
                                         :class="page === 'land_certificate' ? 'menu-dropdown-item-active' :
                                             'menu-dropdown-item-inactive'">
-                                        Akte Tanah
+                                        Surat Tanah
                                     </a>
                                 </li>
                             </ul>

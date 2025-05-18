@@ -17,10 +17,10 @@ class LandCertificateController extends Controller
         $search = $request->input('search');
 
         $landCertificates = LandCertificate::when($search, function ($query, $search) {
-                $query->where('nik', 'like', "%{$search}%")
-                     ->orWhere('name', 'like', "%{$search}%")
-                     ->orWhere('class', 'like', "%{$search}%");
-            })
+            $query->where('nik', 'like', "%{$search}%")
+                ->orWhere('name', 'like', "%{$search}%")
+                ->orWhere('class', 'like', "%{$search}%");
+        })
             ->paginate(10)
             ->withQueryString();
 
@@ -50,7 +50,7 @@ class LandCertificateController extends Controller
         // Handle file upload
         if ($request->hasFile('pdf_file')) {
             $path = $request->file('pdf_file')->store('land_certificates', 'public');
-            
+
             LandCertificate::create([
                 'nik' => $validated['nik'],
                 'name' => $validated['name'],
@@ -105,7 +105,7 @@ class LandCertificateController extends Controller
             if (Storage::disk('public')->exists($landCertificate->pdf_path)) {
                 Storage::disk('public')->delete($landCertificate->pdf_path);
             }
-            
+
             // Save new file
             $path = $request->file('pdf_file')->store('land_certificates', 'public');
             $data['pdf_path'] = $path;
@@ -140,9 +140,26 @@ class LandCertificateController extends Controller
     {
         if (Storage::disk('public')->exists($landCertificate->pdf_path)) {
             $filePath = Storage::disk('public')->path($landCertificate->pdf_path);
-            return response()->download($filePath, $landCertificate->name . '_land_certificate.pdf');
+            return response()->download($filePath, $landCertificate->name . '_sertifikat_tanah.pdf');
         }
 
         return back()->with('error', 'File not found.');
+    }
+
+    public function search(Request $request)
+    {
+        $nik = $request->input('nik');
+
+        if ($nik) {
+            $certificate = LandCertificate::where('nik', $nik)->first();
+
+            if (!$certificate) {
+                return view('landing', ['nik' => $nik]);
+            }
+
+            return view('landing', compact('certificate'));
+        }
+
+        return view('landing');
     }
 }
