@@ -37,3 +37,4 @@ Route::middleware(['auth', 'role:admin,editor'])->prefix('admin')->group(functio
 // Search Route
 Route::get('/autocomplete/persons', [LandCertificateController::class, 'autocomplete'])
     ->name('landcertificates.autocomplete');
+Route::get('/search', [LandCertificateController::class, 'search'])->name('landcertificates.search');

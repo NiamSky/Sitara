@@ -26,14 +26,29 @@ class AuthController extends Controller
 
         $remember = $request->has('remember');
 
+        // Cek apakah email ada di database
+        $user = \App\Models\User::where('email', $request->email)->first();
+
+        if (!$user) {
+            return back()
+                ->withInput($request->only('email', 'remember'))
+                ->withErrors([
+                    'email' => 'Email tidak terdaftar dalam sistem.'
+                ]);
+        }
+
+        // Coba login
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
             return redirect()->intended(route('dashboard'))->with('success', 'Login berhasil!');
         }
 
-        return back()->withErrors([
-            'auth' => 'Email atau password salah.',
-        ])->withInput($request->only('email', 'remember'));
+        // Jika sampai di sini, berarti password salah
+        return back()
+            ->withInput($request->only('email', 'remember'))
+            ->withErrors([
+                'password' => 'Password yang Anda masukkan salah.'
+            ]);
     }
 
     public function logout(Request $request)

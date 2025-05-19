@@ -58,6 +58,9 @@
                                 <input :type="showPassword ? 'text' : 'password'" name="password"
                                     placeholder="Enter your password"
                                     class="dark:bg-dark-900 h-11 w-full rounded-lg border @error('password') border-red-500 @else border-gray-300 @enderror bg-transparent py-2.5 pl-4 pr-11 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-none focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:text-white/90 dark:placeholder:text-white/30 dark:focus:border-brand-800" />
+                                @error('password')
+                                    <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
+                                @enderror
                                 <span @click="showPassword = !showPassword"
                                     class="absolute z-30 text-gray-500 -translate-y-1/2 cursor-pointer right-4 top-1/2 dark:text-gray-400">
                                     <!-- SVGs toggle -->
@@ -75,9 +78,6 @@
                                     </svg>
                                 </span>
                             </div>
-                            @error('password')
-                                <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
-                            @enderror
                         </div>
 
                         {{-- Remember Me --}}

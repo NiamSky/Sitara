@@ -10,9 +10,8 @@ class RoleSeeder extends Seeder
     public function run(): void
     {
         Role::insert([
-            ['name' => 'admin', 'description' => 'Administrator full access'],
-            ['name' => 'editor', 'description' => 'Can edit content'],
-            ['name' => 'user', 'description' => 'Regular user'],
+            ['name' => 'admin', 'description' => 'Memiliki semua akses'],
+            ['name' => 'user', 'description' => 'Hanya dapat akses home'],
         ]);
     }
 }

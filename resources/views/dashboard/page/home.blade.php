@@ -24,7 +24,7 @@
 
                     <div class="mt-5 flex items-end justify-between">
                         <div>
-                            <span class="text-sm text-gray-500 dark:text-gray-400">Total Sertifikat</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">Total Surat</span>
                             <h4 class="mt-2 text-title-sm font-bold text-gray-800 dark:text-white/90">
                                 {{ $certificateCount ?? 0 }}
                             </h4>
@@ -59,7 +59,7 @@
                         class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03] lg:p-6 h-full">
                         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                             <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">
-                                Sertifikat Terbaru
+                                Surat Terbaru
                             </h3>
                             {{-- <a href="{{ route('admin.landcertificates.index') }}" class="text-sm text-primary hover:underline font-medium">
                                 Lihat Semua
@@ -110,7 +110,7 @@
                                 </div>
                             @empty
                                 <div class="text-center py-8 text-gray-500 dark:text-gray-400">
-                                    Belum ada sertifikat yang diupload
+                                    Belum ada surat yang diupload
                                 </div>
                             @endforelse
                         </div>
@@ -127,10 +127,10 @@
                         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                             <div>
                                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">
-                                    Statistik Sertifikat per Pemilik
+                                    Statistik Surat per Pemilik
                                 </h3>
                                 <p class="text-sm text-gray-500 dark:text-gray-400">
-                                    Jumlah sertifikat yang dimiliki tiap individu
+                                    Jumlah surat yang dimiliki tiap individu
                                 </p>
                             </div>
 
@@ -167,7 +167,7 @@
                                             </th>
                                             <th
                                                 class="px-6 py-4 text-xs font-medium text-gray-500 uppercase dark:text-gray-400 rounded-tr-lg">
-                                                Jumlah Sertifikat
+                                                Jumlah Surat
                                             </th>
                                         </tr>
                                     </thead>
@@ -192,7 +192,7 @@
                             </div>
                         @else
                             <div class="text-center py-10 text-gray-500 dark:text-gray-400">
-                                Belum ada data sertifikat yang tersedia untuk dianalisis
+                                Belum ada data surat yang tersedia untuk dianalisis
                             </div>
                         @endif
                     </div>
