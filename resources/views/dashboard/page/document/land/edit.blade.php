@@ -14,7 +14,7 @@
                     Edit Surat Tanah: {{ $landCertificate->no_tanah }}
                 </h3>
 
-                <form action="{{ route('landcertificates.update', ['landcertificate' => $landCertificate->id]) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+                <form action="{{ route('landcertificates.update', ['landCertificate' => $landCertificate->id]) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
                     @csrf
                     @method('PUT')
 
@@ -53,16 +53,21 @@
                         </div>
                     </div>
 
-                    <!-- Class Field -->
+                    <!-- Class Field sebagai Select -->
                     <div class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-6">
                         <div class="sm:col-span-3">
                             <label for="class" class="block text-sm font-medium leading-6 text-gray-800 dark:text-white/90">
                                 Kelas
                             </label>
                             <div class="mt-2">
-                                <input type="text" name="class" id="class" value="{{ old('class', $landCertificate->class) }}" required
-                                    class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder-gray-500 dark:focus:border-primary"
-                                    placeholder="Masukkan Kelas">
+                                <select name="class" id="class" required
+                                    class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder-gray-500 dark:focus:border-primary">
+                                    <option value="" disabled>Pilih Kelas</option>
+                                    <option value="D-I" {{ old('class', $landCertificate->class) == 'D-I' ? 'selected' : '' }}>D-I</option>
+                                    <option value="D-II" {{ old('class', $landCertificate->class) == 'D-II' ? 'selected' : '' }}>D-II</option>
+                                    <option value="D-III" {{ old('class', $landCertificate->class) == 'D-III' ? 'selected' : '' }}>D-III</option>
+                                    <option value="D-IV" {{ old('class', $landCertificate->class) == 'D-IV' ? 'selected' : '' }}>D-IV</option>
+                                </select>
                                 @error('class')
                                     <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                                 @enderror
@@ -92,7 +97,7 @@
                                 <svg class="w-5 h-5 text-gray-600 dark:text-gray-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                                 </svg>
-                                <a href="{{ route('landcertificates.downloadPdf', $landCertificate->id) }}" class="text-primary hover:underline text-sm">
+                                <a href="{{ route('landcertificates.download', ['landCertificate' => $landCertificate->id]) }}" class="text-primary hover:underline text-sm">
                                     Current File - Download PDF
                                 </a>
                             </div>
