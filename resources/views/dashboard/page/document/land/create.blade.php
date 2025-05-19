@@ -51,16 +51,21 @@
                         </div>
                     </div>
 
-                    <!-- class Field -->
+                    <!-- class Field sebagai Select -->
                     <div class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-6">
                         <div class="sm:col-span-3">
                             <label for="class" class="block text-sm font-medium leading-6 text-gray-800 dark:text-white/90">
                                 Kelas
                             </label>
                             <div class="mt-2">
-                                <input type="text" name="class" id="class" value="{{ old('class') }}" required
-                                    class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder-gray-500 dark:focus:border-primary"
-                                    placeholder="Masukkan Kelas">
+                                <select name="class" id="class" required
+                                    class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder-gray-500 dark:focus:border-primary">
+                                    <option value="" disabled {{ old('class') ? '' : 'selected' }}>Pilih Kelas</option>
+                                    <option value="D-I" {{ old('class') == 'D-I' ? 'selected' : '' }}>D-I</option>
+                                    <option value="D-II" {{ old('class') == 'D-II' ? 'selected' : '' }}>D-II</option>
+                                    <option value="D-III" {{ old('class') == 'D-III' ? 'selected' : '' }}>D-III</option>
+                                    <option value="D-IV" {{ old('class') == 'D-IV' ? 'selected' : '' }}>D-IV</option>
+                                </select>
                                 @error('class')
                                     <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                                 @enderror
