@@ -163,6 +163,28 @@
                                     </li>
                                 </ul>
                             </div>
+
+                            <div class="overflow-hidden transform translate"
+                                :class="(selected === 'Documents') ? 'block' : 'hidden'">
+                                <ul :class="sidebarToggle ? 'lg:hidden' : 'flex'"
+                                    class="flex flex-col gap-1 mt-2 menu-dropdown pl-9">
+                                    {{-- <li>
+                                    <a href="index.html" class="menu-dropdown-item group"
+                                        :class="page === 'birth_certificate' ? 'menu-dropdown-item-active' :
+                                            'menu-dropdown-item-inactive'">
+                                        Akte Kelahiran
+                                    </a>
+                                </li> --}}
+                                    <li>
+                                        <a href="{{ route('persons.index') }}"
+                                            class="menu-dropdown-item group"
+                                            :class="page === 'land_certificate' ? 'menu-dropdown-item-active' :
+                                                'menu-dropdown-item-inactive'">
+                                            Pemilik Surat
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
                             <!-- Dropdown Menu End -->
                         </li>
                     @endif

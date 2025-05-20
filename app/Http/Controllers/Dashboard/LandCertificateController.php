@@ -38,7 +38,10 @@ class LandCertificateController extends Controller
      */
     public function create()
     {
-        return view('dashboard.page.document.land.create');
+        // Get all persons for dropdown
+        $persons = Person::orderBy('name')->get();
+
+        return view('dashboard.page.document.land.create', compact('persons'));
     }
 
     /**
@@ -96,7 +99,11 @@ class LandCertificateController extends Controller
     public function edit(LandCertificate $landCertificate)
     {
         $landCertificate->load('person');
-        return view('dashboard.page.document.land.edit', compact('landCertificate'));
+
+        // Get all persons for dropdown
+        $persons = Person::orderBy('name')->get();
+
+        return view('dashboard.page.document.land.edit', compact('landCertificate', 'persons'));
     }
 
     /**

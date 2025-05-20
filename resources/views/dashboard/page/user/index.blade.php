@@ -33,13 +33,7 @@
                         
                         <!-- Add User Button -->
                         <a href="{{ route('users.create') }}"
-                            class="flex items-center justify-center gap-2 rounded-full border border-primary bg-primary px-4 py-2.5 text-center text-sm font-medium text-white shadow-sm transition-all hover:border-primary-400 hover:bg-primary-400 focus:ring focus:ring-primary-400/30 disabled:cursor-not-allowed disabled:border-primary-300 disabled:bg-primary-300">
-                            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M10 4.1665V15.8332" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round" />
-                                <path d="M4.16699 10H15.8337" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round" />
-                            </svg>
+                            class="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
                             Tambah User
                         </a>
                     </div>
