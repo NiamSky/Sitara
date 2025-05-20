@@ -397,7 +397,7 @@
                 <!-- Copyright Section - Separated and Centered -->
                 <div class="border-t border-gray-200 dark:border-gray-700 pt-6 text-center">
                     <p class="text-sm text-gray-500 dark:text-gray-400">
-                        &copy; {{ date('Y') }} Bank Data Surat Tanah. Hak Cipta Dilindungi.
+                        &copy; {{ date('Y') }} Program Studi D4 Administrasi Negara. Hak Cipta Dilindungi.
                     </p>
                 </div>
             </div>

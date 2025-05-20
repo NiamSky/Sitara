@@ -96,7 +96,7 @@
                                     </div>
 
                                     @if ($certificate->pdf_path)
-                                        <a href="{{ route('landcertificates.download', $certificate->id) }}" target="_blank"
+                                        <a href="{{ route('landcertificates.download', ['landCertificate' => $certificate->id, 'v' => time()]) }}" target="_blank"
                                             class="ml-auto">
                                             <svg class="w-5 h-5 text-gray-400 hover:text-blue-600 dark:text-gray-500 dark:hover:text-blue-400"
                                                 fill="none" stroke="currentColor" viewBox="0 0 24 24"

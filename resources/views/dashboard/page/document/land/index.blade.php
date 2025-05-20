@@ -17,7 +17,7 @@
                     <div class="flex items-center gap-3">
                         <!-- Search Form -->
                         <form action="{{ route('landcertificates.index') }}" method="GET" class="relative">
-                            <input type="search" name="search" placeholder="Search land certificates..."
+                            <input type="search" name="search" placeholder="Cari surat tanah..."
                                 value="{{ $search ?? '' }}"
                                 class="w-full md:w-64 px-4 py-2 pr-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent dark:bg-gray-800 dark:border-gray-700 dark:text-white">
                             <button type="submit" class="absolute right-3 top-1/2 transform -translate-y-1/2">
@@ -38,7 +38,7 @@
                                 <path d="M4.16699 10H15.8337" stroke="currentColor" stroke-width="1.5"
                                     stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
-                            Add New Certificate
+                            Tambah Surat Tanah
                         </a>
                     </div>
                 </div>
@@ -82,7 +82,7 @@
                                         {{ $certificate->class }}
                                     </td>
                                     <td class="px-3 py-4 text-sm text-gray-600 dark:text-gray-400">
-                                        <a href="{{ route('landcertificates.download', ['landCertificate' => $certificate->id]) }}"
+                                        <a href="{{ route('landcertificates.download', ['landCertificate' => $certificate->id, 'v' => time()]) }}"
                                             class="text-primary hover:text-primary-600 dark:hover:text-primary-400">
                                             <svg class="w-5 h-5 inline-block mr-1" fill="none" stroke="currentColor"
                                                 viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

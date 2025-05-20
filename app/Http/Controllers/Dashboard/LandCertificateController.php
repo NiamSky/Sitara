@@ -129,13 +129,14 @@ class LandCertificateController extends Controller
 
         // Handle file upload if a new file is provided
         if ($request->hasFile('pdf_file')) {
-            // Delete old file
-            if (Storage::disk('public')->exists($landCertificate->pdf_path)) {
+            // Delete old file if exists
+            if ($landCertificate->pdf_path && Storage::disk('public')->exists($landCertificate->pdf_path)) {
                 Storage::disk('public')->delete($landCertificate->pdf_path);
             }
 
-            // Save new file
-            $path = $request->file('pdf_file')->store('land_certificates', 'public');
+            // Store new file with unique name
+            $fileName = Str::slug($person->name) . '_' . time() . '.pdf';
+            $path = $request->file('pdf_file')->storeAs('land_certificates', $fileName, 'public');
             $data['pdf_path'] = $path;
         }
 
@@ -166,9 +167,10 @@ class LandCertificateController extends Controller
      */
     public function downloadPdf(LandCertificate $landCertificate)
     {
-        if (Storage::disk('public')->exists($landCertificate->pdf_path)) {
+        if ($landCertificate && !empty($landCertificate->pdf_path) && Storage::disk('public')->exists($landCertificate->pdf_path)) {
             $filePath = Storage::disk('public')->path($landCertificate->pdf_path);
-            $fileName = $landCertificate->person->name . '_' . $landCertificate->no_tanah . '_sertifikat_tanah.pdf';
+            $fileName = $landCertificate->person->name . '_' . $landCertificate->no_tanah . '.pdf';
+
             return response()->download($filePath, $fileName);
         }
 

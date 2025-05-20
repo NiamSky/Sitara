@@ -40,7 +40,7 @@
                                 <path d="M4.16699 10H15.8337" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                                     stroke-linejoin="round" />
                             </svg>
-                            Add New User
+                            Tambah User
                         </a>
                     </div>
                 </div>

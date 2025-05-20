@@ -30,8 +30,8 @@ Route::middleware(['auth', 'role:admin,editor'])->prefix('admin')->group(functio
     Route::resource('landcertificates', LandCertificateController::class, [
         'parameters' => ['landcertificates' => 'landCertificate']
     ]);
-    Route::get('/landcertificates/{landCertificate}/download', [LandCertificateController::class, 'downloadPdf'])
-        ->name('landcertificates.download');
+    Route::get('landcertificates/{landCertificate}/download', [LandCertificateController::class, 'downloadPdf'])
+    ->name('landcertificates.download');
 });
 
 // Search Route
