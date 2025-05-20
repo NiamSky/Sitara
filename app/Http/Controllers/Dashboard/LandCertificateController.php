@@ -49,39 +49,83 @@ class LandCertificateController extends Controller
      */
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'no_tanah' => 'required|string|unique:land_certificates,no_tanah',
-            'name' => 'required|string|max:255',
-            'person_id' => 'nullable|exists:persons,id',
-            'class' => 'required|string|max:100',
-            'pdf_file' => 'required|file|mimes:pdf|max:10240',
-        ]);
+        Log::info('Starting store method for land certificate');
+        Log::info('Form data received:', $request->all());
 
-        // Handle file upload
-        if ($request->hasFile('pdf_file')) {
-            // Get or create person
-            if (!empty($request->input('person_id'))) {
-                // Use existing person if ID provided
-                $person = Person::findOrFail($request->input('person_id'));
-            } else {
-                // Create new person if only name provided
-                $person = Person::firstOrCreate(['name' => $validated['name']]);
+        try {
+            // Ubah validasi di sini
+            $rules = [
+                'no_tanah' => 'required|string|unique:land_certificates,no_tanah',
+                'person_id' => 'nullable|exists:persons,id',
+                'class' => 'required|string|max:100',
+                'pdf_file' => 'required|file|mimes:pdf|max:10240',
+            ];
+
+            // Tambahkan validasi name jika person_id kosong
+            if (empty($request->input('person_id'))) {
+                $rules['name'] = 'required|string|max:255';
             }
 
-            $path = $request->file('pdf_file')->store('land_certificates', 'public');
+            $validated = $request->validate($rules);
 
-            LandCertificate::create([
-                'no_tanah' => $validated['no_tanah'],
-                'person_id' => $person->id,
-                'class' => $validated['class'],
-                'pdf_path' => $path,
-            ]);
+            Log::info('Validation passed successfully');
 
-            return redirect()->route('landcertificates.index')
-                ->with('success', 'Land Certificate created successfully.');
+            // Handle file upload
+            if ($request->hasFile('pdf_file')) {
+                Log::info('PDF file exists in request');
+
+                // Get or create person
+                if (!empty($request->input('person_id'))) {
+                    // Use existing person if ID provided
+                    $person = Person::findOrFail($request->input('person_id'));
+                    Log::info('Using existing person with ID: ' . $person->id);
+                } else {
+                    // Create new person if only name provided
+                    Log::info('Creating new person with name: ' . $request->input('name'));
+                    $person = Person::firstOrCreate(['name' => $request->input('name')]);
+                    Log::info('Person created/found with ID: ' . $person->id);
+                }
+
+                // Generate a unique filename
+                $fileName = Str::slug($person->name) . '_' . time() . '.pdf';
+                Log::info('Generated filename: ' . $fileName);
+
+                // Store the file
+                $path = $request->file('pdf_file')->storeAs('land_certificates', $fileName, 'public');
+                Log::info('File stored at path: ' . $path);
+
+                // Create the land certificate
+                $landCertificateData = [
+                    'no_tanah' => $validated['no_tanah'],
+                    'person_id' => $person->id,
+                    'class' => $validated['class'],
+                    'pdf_path' => $path,
+                ];
+
+                Log::info('Creating land certificate with data:', $landCertificateData);
+
+                $landCertificate = LandCertificate::create($landCertificateData);
+
+                Log::info('Land certificate created successfully with ID: ' . $landCertificate->id);
+
+                return redirect()->route('landcertificates.index')
+                    ->with('success', 'Land Certificate created successfully.');
+            } else {
+                Log::warning('No PDF file in request');
+                return back()->withInput()->with('error', 'Failed to upload file. No file detected in request.');
+            }
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            Log::error('Validation failed: ' . $e->getMessage());
+            Log::error('Validation errors:', $e->errors());
+            return back()->withErrors($e->validator)->withInput();
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            Log::error('Model not found: ' . $e->getMessage());
+            return back()->withInput()->with('error', 'The selected person does not exist.');
+        } catch (\Exception $e) {
+            Log::error('Unexpected error in store method: ' . $e->getMessage());
+            Log::error('Exception stack trace: ' . $e->getTraceAsString());
+            return back()->withInput()->with('error', 'An unexpected error occurred. Please try again.');
         }
-
-        return back()->withInput()->with('error', 'Failed to upload file.');
     }
 
     /**
@@ -109,48 +153,87 @@ class LandCertificateController extends Controller
     /**
      * Update the specified land certificate in storage.
      */
+    /**
+     * Update the specified land certificate in storage.
+     */
     public function update(Request $request, LandCertificate $landCertificate)
     {
-        $validated = $request->validate([
-            'no_tanah' => 'required|string|unique:land_certificates,no_tanah,' . $landCertificate->id,
-            'name' => 'required|string|max:255',
-            'person_id' => 'nullable|exists:persons,id',
-            'class' => 'required|string|max:100',
-            'pdf_file' => 'nullable|file|mimes:pdf|max:10240',
-        ]);
+        Log::info('Starting update method for land certificate ID: ' . $landCertificate->id);
+        Log::info('Form data received:', $request->all());
 
-        // Get or create person
-        if (!empty($request->input('person_id'))) {
-            // Use existing person if ID provided
-            $person = Person::findOrFail($request->input('person_id'));
-        } else {
-            // Create new person if only name provided
-            $person = Person::firstOrCreate(['name' => $validated['name']]);
-        }
+        try {
+            // Ubah validasi di sini
+            $rules = [
+                'no_tanah' => 'required|string|unique:land_certificates,no_tanah,' . $landCertificate->id,
+                'person_id' => 'nullable|exists:persons,id',
+                'class' => 'required|string|max:100',
+                'pdf_file' => 'nullable|file|mimes:pdf|max:10240',
+            ];
 
-        $data = [
-            'no_tanah' => $validated['no_tanah'],
-            'person_id' => $person->id,
-            'class' => $validated['class'],
-        ];
-
-        // Handle file upload if a new file is provided
-        if ($request->hasFile('pdf_file')) {
-            // Delete old file if exists
-            if ($landCertificate->pdf_path && Storage::disk('public')->exists($landCertificate->pdf_path)) {
-                Storage::disk('public')->delete($landCertificate->pdf_path);
+            // Tambahkan validasi name jika person_id kosong
+            if (empty($request->input('person_id'))) {
+                $rules['name'] = 'required|string|max:255';
             }
 
-            // Store new file with unique name
-            $fileName = Str::slug($person->name) . '_' . time() . '.pdf';
-            $path = $request->file('pdf_file')->storeAs('land_certificates', $fileName, 'public');
-            $data['pdf_path'] = $path;
+            $validated = $request->validate($rules);
+
+            Log::info('Validation passed successfully');
+
+            // Get or create person
+            if (!empty($request->input('person_id'))) {
+                // Use existing person if ID provided
+                $person = Person::findOrFail($request->input('person_id'));
+                Log::info('Using existing person with ID: ' . $person->id);
+            } else {
+                // Create new person if only name provided
+                Log::info('Creating new person with name: ' . $request->input('name'));
+                $person = Person::firstOrCreate(['name' => $request->input('name')]);
+                Log::info('Person created/found with ID: ' . $person->id);
+            }
+
+            $data = [
+                'no_tanah' => $validated['no_tanah'],
+                'person_id' => $person->id,
+                'class' => $validated['class'],
+            ];
+
+            // Handle file upload if a new file is provided
+            if ($request->hasFile('pdf_file')) {
+                Log::info('New PDF file provided in request');
+
+                // Delete old file if exists
+                if ($landCertificate->pdf_path && Storage::disk('public')->exists($landCertificate->pdf_path)) {
+                    Storage::disk('public')->delete($landCertificate->pdf_path);
+                    Log::info('Deleted old PDF file: ' . $landCertificate->pdf_path);
+                }
+
+                // Store new file with unique name
+                $fileName = Str::slug($person->name) . '_' . time() . '.pdf';
+                $path = $request->file('pdf_file')->storeAs('land_certificates', $fileName, 'public');
+                $data['pdf_path'] = $path;
+                Log::info('Stored new PDF file at: ' . $path);
+            } else {
+                Log::info('No new PDF file in request, keeping existing file');
+            }
+
+            Log::info('Updating land certificate with data:', $data);
+            $landCertificate->update($data);
+            Log::info('Land certificate updated successfully');
+
+            return redirect()->route('landcertificates.index')
+                ->with('success', 'Land Certificate updated successfully.');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            Log::error('Validation failed: ' . $e->getMessage());
+            Log::error('Validation errors:', $e->errors());
+            return back()->withErrors($e->validator)->withInput();
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            Log::error('Model not found: ' . $e->getMessage());
+            return back()->withInput()->with('error', 'The selected person does not exist.');
+        } catch (\Exception $e) {
+            Log::error('Unexpected error in update method: ' . $e->getMessage());
+            Log::error('Exception stack trace: ' . $e->getTraceAsString());
+            return back()->withInput()->with('error', 'An unexpected error occurred. Please try again.');
         }
-
-        $landCertificate->update($data);
-
-        return redirect()->route('landcertificates.index')
-            ->with('success', 'Land Certificate updated successfully.');
     }
 
     /**
