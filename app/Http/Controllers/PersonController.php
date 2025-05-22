@@ -43,7 +43,7 @@ class PersonController extends Controller
         ]);
 
         return redirect()->route('persons.index')
-            ->with('success', 'Person created successfully.');
+            ->with('success', 'Pemilik berhasil di tambahkan.');
     }
 
     /**
@@ -77,7 +77,7 @@ class PersonController extends Controller
         ]);
 
         return redirect()->route('persons.index')
-            ->with('success', 'Person updated successfully.');
+            ->with('success', 'Pemilik berhasil diperbarui.');
     }
 
     /**
@@ -92,7 +92,7 @@ class PersonController extends Controller
         $person->delete();
 
         return redirect()->route('persons.index')
-            ->with('success', 'Person and all related land certificates deleted successfully.');
+            ->with('success', 'Pemilik dan sertifikat tanah berhasil di hapus.');
     }
     /**
      * API untuk auto-complete nama orang

@@ -14,31 +14,31 @@ class UserController extends Controller
     {
         // Ambil parameter pencarian dari request
         $search = $request->input('search');
-        
+
         // Query dasar dengan relasi roles
         $query = User::with('roles');
-        
+
         // Jika ada parameter pencarian, filter data
         if ($search) {
             $query->where(function($q) use ($search) {
                 $q->where('name', 'LIKE', "%{$search}%")
                   ->orWhere('email', 'LIKE', "%{$search}%");
-                  
+
                 // Opsi: Juga mencari berdasarkan role
                 // $q->orWhereHas('roles', function($query) use ($search) {
                 //     $query->where('name', 'LIKE', "%{$search}%");
                 // });
             });
         }
-        
+
         // Pagination (10 item per halaman)
         $users = $query->paginate(10);
-        
+
         // Jika ada pencarian, tambahkan parameter search ke pagination links
         if ($search) {
             $users->appends(['search' => $search]);
         }
-        
+
         return view('dashboard.page.user.index', compact('users', 'search'));
     }
 
@@ -53,7 +53,7 @@ class UserController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:6|confirmed', 
+            'password' => 'required|string|min:6|confirmed',
             'roles' => 'array'
         ]);
 
@@ -65,7 +65,7 @@ class UserController extends Controller
 
         $user->roles()->sync($request->roles);
 
-        return redirect()->route('users.index')->with('success', 'User created successfully.');
+        return redirect()->route('users.index')->with('success', 'User berhasil ditambahkan.');
     }
 
     public function edit(User $user)
@@ -94,12 +94,12 @@ class UserController extends Controller
         $user->save();
         $user->roles()->sync($request->roles);
 
-        return redirect()->route('users.index')->with('success', 'User updated successfully.');
+        return redirect()->route('users.index')->with('success', 'User berhasil diperbarui.');
     }
 
     public function destroy(User $user)
     {
         $user->delete();
-        return redirect()->route('users.index')->with('success', 'User deleted successfully.');
+        return redirect()->route('users.index')->with('success', 'User berhasil dihapus.');
     }
 }

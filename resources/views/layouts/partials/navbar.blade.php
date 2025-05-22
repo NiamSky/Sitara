@@ -77,6 +77,18 @@
                 </button>
                 <!-- Dark Mode Toggler -->
 
+                <!-- Home Button -->
+                <a href="{{ route('home') }}"
+                    class="hover:text-dark-900 relative flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M11.3356 2.25259C11.7145 1.9158 12.2855 1.9158 12.6644 2.25259L21.6644 10.2526C21.8848 10.4488 22 10.7357 22 11.0358V20C22 21.1046 21.1046 22 20 22H15C13.8954 22 13 21.1046 13 20V15H11V20C11 21.1046 10.1046 22 9 22H4C2.89543 22 2 21.1046 2 20V11.0358C2 10.7357 2.11523 10.4488 2.33563 10.2526L11.3356 2.25259ZM4 11.2559V20H9V15C9 13.8954 9.89543 13 11 13H13C14.1046 13 15 13.8954 15 15V20H20V11.2559L12 4.19701L4 11.2559Z"
+                            fill="currentColor" />
+                    </svg>
+                </a>
+                <!-- Home Button -->
+
                 <!-- User Area -->
                 <div class="relative" x-data="{ dropdownOpen: false }" @click.outside="dropdownOpen = false">
                     <a class="flex items-center text-gray-700 dark:text-gray-400" href="#"

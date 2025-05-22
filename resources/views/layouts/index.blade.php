@@ -46,6 +46,38 @@
 
     <!-- Styles / Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+
+    <style>
+        .swal2-container {
+            z-index: 99999 !important;
+        }
+
+        .swal2-popup {
+            border-radius: 1rem !important;
+        }
+
+        .swal2-backdrop-show {
+            background: rgba(0, 0, 0, 0.5) !important;
+            backdrop-filter: blur(3px) !important;
+        }
+
+        /* Mempercepat animasi default SweetAlert2 */
+        .swal2-show {
+            animation: swal2-show 0.2s !important;
+            /* Dari 0.3s */
+        }
+
+        .swal2-hide {
+            animation: swal2-hide 0.1s !important;
+            /* Dari 0.15s */
+        }
+
+        .swal2-animate-success-icon {
+            animation: swal2-animate-success-line-tip 0.3s !important;
+            /* Dari 0.75s */
+        }
+    </style>
 </head>
 
 <body x-data="{ page: 'comingSoon', 'loaded': true, 'darkMode': false, 'stickyMenu': false, 'sidebarToggle': false, 'scrollTop': false }" x-init="darkMode = JSON.parse(localStorage.getItem('darkMode'));
@@ -54,6 +86,109 @@ $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(valu
     @include('layouts.partials.preloader')
 
     @yield('content')
+
+    <script>
+        // Konfigurasi dasar SweetAlert2 dengan durasi yang lebih cepat
+        const sweetAlertConfig = {
+            position: 'center',
+            allowOutsideClick: false,
+            showClass: {
+                popup: 'swal2-show',
+                backdrop: 'swal2-backdrop-show',
+                icon: 'swal2-icon-show'
+            },
+            hideClass: {
+                popup: 'swal2-hide',
+                backdrop: 'swal2-backdrop-hide',
+                icon: 'swal2-icon-hide'
+            },
+            customClass: {
+                container: 'swal2-container',
+                popup: 'swal2-popup',
+                backdrop: 'swal2-backdrop-show'
+            }
+        };
+
+        // Alert Success dengan durasi lebih singkat
+        @if (session('success'))
+            Swal.fire({
+                ...sweetAlertConfig,
+                icon: 'success',
+                title: 'Berhasil!',
+                text: "{{ session('success') }}",
+                showConfirmButton: false,
+                timer: 1500, // Dari 3000
+                timerProgressBar: true
+            });
+        @endif
+
+        // Alert Error
+        @if (session('error'))
+            Swal.fire({
+                ...sweetAlertConfig,
+                icon: 'error',
+                title: 'Error!',
+                text: "{{ session('error') }}",
+                confirmButtonColor: '#3085d6',
+                showConfirmButton: true
+            });
+        @endif
+
+        // Konfirmasi Delete dengan transisi lebih cepat
+        function confirmDelete(formId) {
+            Swal.fire({
+                ...sweetAlertConfig,
+                title: 'Apakah Anda yakin?',
+                text: "Data yang dihapus tidak dapat dikembalikan!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById(formId).submit();
+                }
+            });
+        }
+
+        // Validasi Error
+        function showValidationErrors(errors) {
+            const errorMessages = Object.values(errors).flat();
+            Swal.fire({
+                ...sweetAlertConfig,
+                icon: 'error',
+                title: 'Validasi Gagal',
+                html: errorMessages.join('<br>'),
+                confirmButtonColor: '#3085d6'
+            });
+        }
+
+        // Success Message dengan durasi lebih singkat
+        function showSuccessMessage(message) {
+            Swal.fire({
+                ...sweetAlertConfig,
+                icon: 'success',
+                title: 'Berhasil!',
+                text: message,
+                showConfirmButton: false,
+                timer: 1000, // Dari 2000
+                timerProgressBar: true
+            });
+        }
+
+        // File Error
+        function showFileError(message) {
+            Swal.fire({
+                ...sweetAlertConfig,
+                icon: 'error',
+                title: 'Upload Gagal',
+                text: message,
+                confirmButtonColor: '#3085d6'
+            });
+        }
+    </script>
 
 </body>
 
