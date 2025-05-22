@@ -8,8 +8,17 @@
             <div class="flex justify-between items-center h-16">
                 <!-- Logo -->
                 <div class="flex-shrink-0 flex items-center space-x-3">
-                    <img src="{{ asset('images/logo/logo.svg') }}" alt="Logo" class="h-8 w-auto">
-                    <img src="{{ asset('images/logo/logo-unesa.svg') }}" alt="Logo Unesa" class="h-8 w-auto">
+                    <!-- SITARA Text Logo -->
+                    <div class="flex items-center space-x-2">
+                        <h1 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+                            SI<span class="text-brand-500">TARA</span>
+                        </h1>
+                        <div class="h-6 w-px bg-gray-300 dark:bg-gray-700"></div>
+                        <div class="flex flex-col justify-center">
+                            <span class="text-sm font-semibold text-gray-800 dark:text-white">BUNGURASIH</span>
+                            <span class="text-xs text-gray-600 dark:text-gray-400 leading-none">Sistem Informasi Tanah dan Arsip</span>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Navigation Links -->
