@@ -41,16 +41,15 @@
                                 Nama Pemilik
                             </label>
                             <div class="mt-2">
-                                <select name="person_id" id="person_id"
-                                    class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder-gray-500 dark:focus:border-primary">
-                                    <option value="">-- Pilih Pemilik --</option>
-                                    @foreach ($persons as $person)
-                                        <option value="{{ $person->id }}"
-                                            {{ old('person_id') == $person->id ? 'selected' : '' }}>
-                                            {{ $person->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
+                                <select name="person_id" id="person_id" required
+                                class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder-gray-500 dark:focus:border-primary">
+                                <option value="" disabled {{ old('person_id') ? '' : 'selected' }}>Pilih Pemilik</option>
+                                @foreach ($persons as $person)
+                                    <option value="{{ $person->id }}" {{ old('person_id') == $person->id ? 'selected' : '' }}>
+                                        {{ $person->name }}
+                                    </option>
+                                @endforeach
+                            </select>
                                 @error('person_id')
                                     <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                                 @enderror
