@@ -64,7 +64,7 @@
                 <source media="(max-width: 1024px)" srcset="{{ asset('images/hero-bg.webp') }}">
                 <!-- Desktop image -->
                 <img src="{{ asset('images/hero-bg.webp') }}" alt="Hero Background"
-                    class="w-full h-full object-cover object-center md:object-[center_center] transform scale-105 min-h-[100vh] select-none blur-md">
+                    class="w-full h-full object-cover object-center md:object-[center_center] transform scale-105 min-h-[100vh] select-none blur-sm">
             </picture>
 
             <!-- Gradient overlays -->
