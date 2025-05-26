@@ -186,7 +186,7 @@
         <!-- Copyright yang selalu di bawah -->
         <div
             class="py-4 text-center text-xs text-gray-400 dark:text-gray-600 select-none border-t border-gray-200 dark:border-gray-800">
-            <p>&copy; {{ date('Y') }} Program Studi D4 Administrasi Negara Unesa</p>
+            <p>&copy; {{ date('Y') }} Sarjana Terapan Administrasi Negara Unesa</p>
             <p class="mt-1">Hak cipta dilindungi</p>
         </div>
     </div>

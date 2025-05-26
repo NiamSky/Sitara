@@ -16,7 +16,8 @@
                         <div class="h-6 w-px bg-gray-300 dark:bg-gray-700"></div>
                         <div class="flex flex-col justify-center">
                             <span class="text-sm font-semibold text-gray-800 dark:text-white">BUNGURASIH</span>
-                            <span class="text-xs text-gray-600 dark:text-gray-400 leading-none">Sistem Informasi Tanah dan Arsip</span>
+                            <span class="text-xs text-gray-600 dark:text-gray-400 leading-none">Sistem Informasi Tanah dan
+                                Arsip</span>
                         </div>
                     </div>
                 </div>
@@ -58,14 +59,12 @@
         <div class="absolute inset-0 z-0 overflow-hidden">
             <picture>
                 <!-- Mobile-first image -->
-                <source media="(max-width: 640px)" srcset="{{ asset('images/hero-bg.webp') }}"
-                    class="w-full h-full object-cover object-center min-h-[100vh]">
+                <source media="(max-width: 640px)" srcset="{{ asset('images/hero-bg.webp') }}">
                 <!-- Tablet image -->
-                <source media="(max-width: 1024px)" srcset="{{ asset('images/hero-bg.webp') }}"
-                    class="w-full h-full object-cover object-center">
+                <source media="(max-width: 1024px)" srcset="{{ asset('images/hero-bg.webp') }}">
                 <!-- Desktop image -->
                 <img src="{{ asset('images/hero-bg.webp') }}" alt="Hero Background"
-                    class="w-full h-full object-cover object-center md:object-[center_center] transform scale-105 min-h-[100vh] select-none">
+                    class="w-full h-full object-cover object-center md:object-[center_center] transform scale-105 min-h-[100vh] select-none blur-md">
             </picture>
 
             <!-- Gradient overlays -->
@@ -99,7 +98,7 @@
                         <p class="text-lg sm:text-xl lg:text-2xl text-white/90 leading-relaxed">
                             SITARA merupakan hasil kerja sama antara
                             <span class="font-medium text-white">Kelurahan Bungurasih</span> dan
-                            <span class="font-medium text-white">Program Studi D4 Administrasi Negara, Universitas Negeri
+                            <span class="font-medium text-white">Sarjana Terapan Administrasi Negara, Universitas Negeri
                                 Surabaya</span>
                             dalam menyediakan akses informasi terkait digitalisasi arsip PTSL
                         </p>
@@ -107,6 +106,11 @@
 
                     <!-- CTA Button -->
                     <div class="pt-4">
+                        <div class="mb-2">
+                            <span class="block text-sm text-white text-center">
+                                Validitas surat tanah bisa diakses di bawah ini
+                            </span>
+                        </div>
                         <a href="#search-section"
                             class="group inline-flex items-center px-8 py-4 text-lg font-medium text-white bg-brand-500 rounded-xl hover:bg-brand-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-500/25">
                             Mulai Pencarian
@@ -504,7 +508,7 @@
                 <!-- Copyright Section - Separated and Centered -->
                 <div class="border-t border-gray-200 dark:border-gray-700 pt-6 text-center">
                     <p class="text-sm text-gray-500 dark:text-gray-400">
-                        &copy; {{ date('Y') }} Program Studi D4 Administrasi Negara Unesa </br>Hak Cipta Dilindungi
+                        &copy; {{ date('Y') }} Sarjana Terapan Administrasi Negara Unesa </br>Hak Cipta Dilindungi
                     </p>
                 </div>
             </div>
