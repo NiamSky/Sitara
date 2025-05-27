@@ -55,17 +55,17 @@
     </nav>
 
     <div class="relative min-h-screen overflow-hidden" id="home">
-        <!-- Background Image with Blur -->
-        <div class="absolute inset-0 z-0 overflow-hidden">
-            <picture>
-                <!-- Mobile-first image -->
-                <source media="(max-width: 640px)" srcset="{{ asset('images/hero-bg.webp') }}">
-                <!-- Tablet image -->
-                <source media="(max-width: 1024px)" srcset="{{ asset('images/hero-bg.webp') }}">
-                <!-- Desktop image -->
-                <img src="{{ asset('images/hero-bg.webp') }}" alt="Hero Background"
-                    class="w-full h-full object-cover object-center md:object-[center_center] transform scale-105 min-h-[100vh] select-none blur-sm">
-            </picture>
+    <!-- Background Image with Blur -->
+    <div class="absolute inset-0 z-0 overflow-hidden">
+        <picture>
+            <!-- Mobile-first image -->
+            <source media="(max-width: 640px)" srcset="{{ asset('images/hero-bg.webp') }}">
+            <!-- Tablet image -->
+            <source media="(max-width: 1024px)" srcset="{{ asset('images/hero-bg.webp') }}">
+            <!-- Desktop image -->
+            <img src="{{ asset('images/hero-bg.webp') }}" alt="Hero Background"
+                class="w-full h-full object-cover object-center md:object-[center_center] transform scale-105 min-h-[100vh] select-none opacity-50">
+        </picture>
 
             <!-- Gradient overlays -->
             <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/30"></div>
